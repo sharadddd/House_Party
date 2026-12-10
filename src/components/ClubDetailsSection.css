@@ -1,0 +1,329 @@
+.relics-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--poster-obsidian);
+  isolation: isolate;
+}
+
+.relics-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.relics-scene__picture,
+.relics-scene__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.relics-scene__img {
+  opacity: 0.62;
+  filter: saturate(0.95) contrast(1.06);
+}
+
+.relics-scene__frost-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(10, 5, 6, 0.36) 0%, rgba(10, 5, 6, 0.84) 100%),
+    linear-gradient(135deg, rgba(127, 231, 255, 0.08) 0%, transparent 45%, rgba(242, 193, 78, 0.08) 100%);
+}
+
+.relics-scene__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 11vh, 8rem);
+}
+
+.relics-scene__seam--top {
+  top: 0;
+  background: linear-gradient(180deg, #0a0506 0%, rgba(10, 5, 6, 0.72) 52%, transparent 100%);
+}
+
+.relics-scene__seam--bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #0a0506 0%, rgba(10, 5, 6, 0.72) 52%, transparent 100%);
+}
+
+.relics-container {
+  position: relative;
+  z-index: 2;
+}
+
+.relics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  perspective: 1100px;
+}
+
+@media (min-width: 768px) {
+  .relics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.relic-plaque {
+  position: relative;
+  border-radius: 4px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --glow-x: 50%;
+  --glow-y: 38%;
+  transform: rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+  transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.3, 1);
+  will-change: transform;
+}
+
+.relic-plaque__inner {
+  position: relative;
+  height: 100%;
+  padding: 1.8rem 1.5rem 1.65rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(22, 11, 14, 0.9) 0%, rgba(10, 5, 6, 0.95) 100%);
+  border: 1px solid rgba(242, 193, 78, 0.34);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 193, 78, 0.1),
+    0 20px 44px rgba(0, 0, 0, 0.56);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.relic-plaque.is-melted .relic-plaque__inner {
+  border-color: rgba(242, 193, 78, 0.56);
+  box-shadow:
+    inset 0 0 28px rgba(242, 193, 78, 0.08),
+    0 22px 48px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(242, 193, 78, 0.12);
+}
+
+.relic-plaque:hover .relic-plaque__inner {
+  border-color: rgba(242, 193, 78, 0.78);
+}
+
+/* Engraved gold corner ticks */
+.relic-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(242, 193, 78, 0.72);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.relic-corner--tl {
+  top: 7px;
+  left: 7px;
+  border-width: 1px 0 0 1px;
+}
+
+.relic-corner--tr {
+  top: 7px;
+  right: 7px;
+  border-width: 1px 1px 0 0;
+}
+
+.relic-corner--bl {
+  bottom: 7px;
+  left: 7px;
+  border-width: 0 0 1px 1px;
+}
+
+.relic-corner--br {
+  bottom: 7px;
+  right: 7px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Frost crystals veil that dissolves as each plaque warms */
+.relic-frost-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s ease;
+}
+
+.relic-frost-crystals {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(185, 240, 255, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(127, 231, 255, 0.22) 0%, transparent 42%),
+    linear-gradient(155deg, rgba(190, 235, 250, 0.16), rgba(14, 24, 34, 0.35));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(155, 235, 255, 0.35);
+  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+  clip-path: circle(88% at 50% 42%);
+}
+
+.relic-melt-glow {
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 214, 128, 0.5), rgba(242, 193, 78, 0.16) 40%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.relic-plaque.is-melted .relic-frost-crystals {
+  clip-path: circle(0% at 50% 42%);
+  opacity: 0;
+}
+
+.relic-plaque.is-melted .relic-melt-glow {
+  animation: frostMeltWave 1.15s ease-out forwards;
+}
+
+.relic-plaque.is-pulsing .relic-melt-glow {
+  animation: frostTapPulse 0.65s ease-out forwards;
+}
+
+.relic-specular {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 210px at var(--glow-x) var(--glow-y),
+    rgba(242, 193, 78, 0.16),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.relic-plaque:hover .relic-specular {
+  opacity: 1;
+}
+
+.relic-plaque__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.relic-emblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(242, 193, 78, 0.14), rgba(74, 14, 31, 0.28));
+  border: 1px solid rgba(242, 193, 78, 0.38);
+  box-shadow: 0 0 22px rgba(242, 193, 78, 0.16);
+  flex-shrink: 0;
+  transition: transform 0.35s ease, box-shadow 0.45s ease;
+}
+
+.relic-plaque--amber.is-melted .relic-emblem {
+  box-shadow: 0 0 28px rgba(255, 138, 43, 0.24);
+}
+
+.relic-plaque--emerald.is-melted .relic-emblem {
+  box-shadow: 0 0 28px rgba(6, 78, 59, 0.42), 0 0 18px rgba(242, 193, 78, 0.18);
+}
+
+.relic-plaque:hover .relic-emblem {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.relic-caption {
+  font-family: var(--font-poster-caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(242, 193, 78, 0.76);
+}
+
+.relic-plaque__label {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-poster-caps);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold-soft);
+}
+
+.relic-plaque__value {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--poster-ivory);
+}
+
+.relic-plaque__sub {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(215, 208, 194, 0.78);
+}
+
+@keyframes frostMeltWave {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  30% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes frostTapPulse {
+  0% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relic-plaque,
+  .relic-frost-layer,
+  .relic-frost-crystals {
+    transition: none;
+    transform: none !important;
+  }
+
+  .relic-plaque.is-melted .relic-frost-crystals {
+    clip-path: none;
+    opacity: 0;
+  }
+}

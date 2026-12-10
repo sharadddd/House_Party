@@ -1,0 +1,194 @@
+.club-footer {
+  position: relative;
+  overflow: hidden;
+  padding-block: 4.5rem 5rem;
+  background-color: var(--poster-obsidian);
+  isolation: isolate;
+}
+
+.footer-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer-scene__picture,
+.footer-scene__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.footer-scene__seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 12vh, 8.5rem);
+  background: linear-gradient(180deg, #0a0506 0%, rgba(10, 5, 6, 0.72) 55%, transparent 100%);
+}
+
+/* Rising Silk Paper Lanterns */
+.footer-lanterns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.footer-lantern {
+  position: absolute;
+  bottom: -40px;
+  width: var(--size, 14px);
+  height: calc(var(--size, 14px) * 1.4);
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, #b83b18 0%, #f59e32 62%, #fff2c2 100%);
+  box-shadow:
+    0 0 18px rgba(242, 193, 78, 0.55),
+    0 0 36px rgba(255, 112, 34, 0.25);
+  opacity: 0;
+  animation: lanternFloatUp var(--dur, 15s) linear var(--delay, 0s) infinite;
+}
+
+.club-footer.is-paused .footer-lantern {
+  animation-play-state: paused;
+}
+
+.club-footer__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+}
+
+.footer-crest {
+  filter: drop-shadow(0 0 24px rgba(242, 193, 78, 0.25));
+  margin-bottom: 0.25rem;
+}
+
+.club-footer__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.club-footer__tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(247, 241, 229, 0.9);
+}
+
+.club-footer__hosts {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-poster-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(215, 208, 194, 0.8);
+}
+
+/* Contact Block */
+.club-footer__contact {
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: 3px;
+  border: 1px solid rgba(242, 193, 78, 0.28);
+  background: rgba(10, 5, 6, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.club-footer__contact-heading {
+  margin: 0;
+  font-family: var(--font-poster-caps);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.club-footer__contact-note {
+  margin: 0.35rem 0 0.95rem;
+  font-size: 0.88rem;
+  color: rgba(247, 241, 229, 0.84);
+}
+
+.club-footer__contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.club-footer__action-link,
+.club-footer__ig-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1rem;
+  min-height: 44px;
+  border-radius: 2px;
+  font-family: var(--font-poster-caps);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent-gold-soft);
+  background: rgba(18, 8, 10, 0.86);
+  border: 1px solid rgba(242, 193, 78, 0.36);
+  transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.club-footer__action-link:hover,
+.club-footer__ig-link:hover {
+  border-color: #f2c14e;
+  background: rgba(74, 14, 31, 0.48);
+  transform: translateY(-1px);
+}
+
+@keyframes lanternFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(0.85);
+  }
+  12% {
+    opacity: 0.78;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-340px) translateX(18px) scale(0.58);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-lantern {
+    display: none;
+  }
+
+  .club-footer__action-link,
+  .club-footer__ig-link {
+    transition: none;
+  }
+
+  .club-footer__action-link:hover,
+  .club-footer__ig-link:hover {
+    transform: none;
+  }
+}

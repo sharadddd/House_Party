@@ -1,0 +1,70 @@
+.countdown-card {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .countdown-card {
+    padding: 2.75rem 2.5rem;
+  }
+}
+
+.countdown-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 600;
+  color: var(--text-ivory);
+}
+
+.countdown-meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-mist);
+}
+
+.countdown-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.countdown-grid--single {
+  grid-template-columns: minmax(0, 14rem);
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .countdown-grid {
+    gap: 1.15rem;
+  }
+}
+
+.countdown-unit {
+  padding: 1rem 0.45rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 11, 25, 0.55);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-gold-soft);
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mist);
+}

@@ -1,0 +1,363 @@
+.duel-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #050304;
+  isolation: isolate;
+}
+
+.duel-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.duel-scene__picture,
+.duel-scene__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.duel-scene__img {
+  opacity: 0.56;
+  transition: filter 0.6s ease;
+}
+
+.duel-section--frost .duel-scene__img {
+  filter: saturate(1.12) hue-rotate(-6deg);
+}
+
+.duel-section--ember .duel-scene__img {
+  filter: saturate(1.18) brightness(1.06);
+}
+
+.duel-scene__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 72% 62% at 50% 50%,
+    rgba(6, 3, 4, 0.25) 0%,
+    rgba(6, 3, 4, 0.88) 82%,
+    #0a0506 100%
+  );
+}
+
+.duel-scene__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 11vh, 8.5rem);
+}
+
+.duel-scene__seam--top {
+  top: 0;
+  background: linear-gradient(180deg, #0a0506 0%, rgba(10, 5, 6, 0.72) 55%, transparent 100%);
+}
+
+.duel-scene__seam--bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #0a0506 0%, rgba(10, 5, 6, 0.78) 55%, transparent 100%);
+}
+
+.duel-header-wrap,
+.duel-controls-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+/* Full-width immersive battle stage with zero border box */
+.duel-stage-outer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.duel-battlefield {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .duel-battlefield {
+    height: clamp(360px, 38vw, 520px);
+  }
+}
+
+/* Character wrappers render alpha-transparent sprites cleanly without boxes */
+.duel-creature {
+  position: absolute;
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Mobile 390px diagonal layout: Dumbledore top-left (clear of label), Voldemort bottom-right */
+.duel-creature--wolf {
+  left: 1%;
+  top: 9%;
+  width: 55%;
+  transform-origin: 55% 40%;
+}
+
+.duel-creature--dragon {
+  right: 1%;
+  bottom: 2%;
+  width: 58%;
+  transform-origin: 40% 50%;
+}
+
+/* Desktop wide side-by-side face-off */
+@media (min-width: 768px) {
+  .duel-creature--wolf {
+    left: 2%;
+    top: 50%;
+    width: 39%;
+    margin-top: calc(-39% * 3 / 8);
+  }
+
+  .duel-creature--dragon {
+    right: 2%;
+    bottom: auto;
+    top: 50%;
+    width: 40%;
+    margin-top: calc(-40% * 3 / 8);
+  }
+}
+
+.duel-creature__art,
+.duel-creature__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.duel-creature__art {
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 56%, transparent 96%);
+  mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 56%, transparent 96%);
+}
+
+.duel-creature__img {
+  object-fit: fill;
+}
+
+/* Phase 1 Wand Ignition flares pinned precisely to measured wand tip coordinates */
+.duel-eye-flare {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.5);
+  will-change: transform, opacity;
+}
+
+.duel-eye-flare--frost {
+  left: 44.2%;
+  top: 15.0%;
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #93c5fd 34%,
+    rgba(37, 99, 235, 0.78) 64%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px 7px rgba(59, 130, 246, 0.92);
+}
+
+.duel-eye-flare--ember {
+  left: 26.2%;
+  top: 20.5%;
+  background: radial-gradient(
+    ellipse at center,
+    #fff7ed 0%,
+    #fb923c 32%,
+    rgba(220, 38, 38, 0.85) 64%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px 7px rgba(239, 68, 68, 0.92);
+}
+
+.duel-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.duel-corner-labels {
+  position: absolute;
+  inset: 0.25rem clamp(0.85rem, 3vw, 2.5rem) auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.duel-tag {
+  font-family: var(--font-poster-caps);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  background: rgba(8, 4, 5, 0.56);
+  backdrop-filter: blur(4px);
+  border-radius: 2px;
+}
+
+.duel-tag--frost {
+  color: #8ee7ff;
+  border-bottom: 1px solid rgba(127, 231, 255, 0.55);
+}
+
+.duel-tag--ember {
+  color: #ffb156;
+  border-bottom: 1px solid rgba(255, 136, 48, 0.55);
+}
+
+/* Unboxed lower status bar + Replay button */
+.duel-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 0 1.25rem;
+  border-top: 1px solid rgba(242, 193, 78, 0.22);
+}
+
+.duel-status-bar__caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--poster-ivory);
+  max-width: 62ch;
+}
+
+.duel-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.05rem;
+  min-height: 44px;
+  font-size: 0.72rem;
+}
+
+/* Elemental allegiance selector cards */
+.allegiance-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .allegiance-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.allegiance-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.15rem 1.3rem;
+  border-radius: 3px;
+  border: 1px solid rgba(242, 193, 78, 0.28);
+  background: rgba(14, 7, 9, 0.82);
+  color: var(--poster-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.allegiance-card:hover {
+  transform: translateY(-2px);
+}
+
+.allegiance-card--frost:hover,
+.allegiance-card--frost.is-chosen {
+  border-color: rgba(127, 231, 255, 0.82);
+  background: linear-gradient(135deg, rgba(16, 40, 52, 0.78), rgba(10, 5, 6, 0.92));
+  box-shadow: 0 0 28px rgba(127, 231, 255, 0.24);
+}
+
+.allegiance-card--ember:hover,
+.allegiance-card--ember.is-chosen {
+  border-color: rgba(255, 132, 46, 0.84);
+  background: linear-gradient(135deg, rgba(66, 20, 14, 0.78), rgba(10, 5, 6, 0.92));
+  box-shadow: 0 0 28px rgba(255, 106, 31, 0.26);
+}
+
+.allegiance-card__sigil {
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  border: 1px solid rgba(242, 193, 78, 0.34);
+  flex-shrink: 0;
+}
+
+.allegiance-card--frost .allegiance-card__sigil {
+  color: #8ce7ff;
+  border-color: rgba(127, 231, 255, 0.45);
+  background: rgba(127, 231, 255, 0.09);
+}
+
+.allegiance-card--ember .allegiance-card__sigil {
+  color: #ffb156;
+  border-color: rgba(255, 106, 31, 0.5);
+  background: rgba(255, 106, 31, 0.1);
+}
+
+.allegiance-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.allegiance-card__kicker {
+  font-family: var(--font-poster-caps);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold-soft);
+}
+
+.allegiance-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.allegiance-card__sub {
+  font-size: 0.82rem;
+  color: rgba(215, 208, 194, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-creature__art {
+    opacity: 1;
+    transition: none;
+  }
+
+  .duel-eye-flare {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
